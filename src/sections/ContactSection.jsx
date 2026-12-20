@@ -42,8 +42,8 @@ export default function ContactSection() {
             <div className="left">
               <ContactInfoItem
                 icon={<FaGithub />}
-                text="github.com/cuitlazotlac"
-                cardLink="https://github.com/cuitlazotlac"
+                text="github.com/heyhve"
+                cardLink="https://github.com/heyhve"
               />
               <ContactInfoItem
                 icon={<FaLinkedin />}

@@ -215,7 +215,7 @@ function Footer() {
       <div className="footer-bottom">
         <span>2026 Hayssem Vazquez-Elsayed - Hi from Toronto 🇨🇦</span>
         <div className="footer-socials">
-          <a href="https://github.com/cuitlazotlac" target="_blank" rel="noreferrer" aria-label="GitHub">
+          <a href="https://github.com/heyhve" target="_blank" rel="noreferrer" aria-label="GitHub">
             <img src="/github-sketch.png" alt="GitHub" />
           </a>
           <a href="https://www.linkedin.com/in/hayssem-elsayed/" target="_blank" rel="noreferrer" aria-label="LinkedIn">

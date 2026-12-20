@@ -53,7 +53,7 @@ export default function Footer() {
             links={[
               {
                 title: "Github",
-                path: "https://github.com/cuitlazotlac",
+                path: "https://github.com/heyhve",
               },
               {
                 title: "LinkedIn",

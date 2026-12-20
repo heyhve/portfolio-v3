@@ -74,7 +74,7 @@ export default function HeroSection() {
               <ul>
                 <li>
                   <a
-                    href="https://github.com/cuitlazotlac"
+                    href="https://github.com/heyhve"
                     target="_blank"
                     rel="noreferrer"
                     className="icon"
