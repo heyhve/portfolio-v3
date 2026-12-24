@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <title>Hayssem Vazquez-Elsayed</title>
     <script>
-      const path = window.location.pathname.slice(1);
-      window.location.replace(`/?route=${encodeURIComponent(path)}${window.location.hash}`);
+      const page = location.pathname.match(/^\/(about|contact|projects(?:\/(?:prompt-lab|batiscrib))?)\/?$/);
+      location.replace((page ? "/" + page[1] + ".html" : "/") + location.search + location.hash);
     </script>
   </head>
   <body></body>
