@@ -183,6 +183,7 @@ function Header() {
           >
             Profile
           </NavLink>
+          <NavLink to="/projects">Projects</NavLink>
           <NavLink
             className={({ isActive }) =>
               isActive ? "nav-contact active" : "nav-contact"
@@ -924,5 +925,137 @@ export function ContactPage() {
         <a href="https://www.linkedin.com/in/hayssem-elsayed/" target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
       </div>
     </section>
+  );
+}
+
+function ProjectSketch({ voice }) {
+  return (
+    <svg className="project-sketch" viewBox="0 0 260 160" aria-hidden="true">
+      {voice ? (
+        <>
+          <g transform="rotate(7 166 82)">
+            <path d="M119 22 Q156 20 191 22 L213 43 Q211 93 214 140 L118 139 Z M191 23 L191 44 L212 43" />
+            <path d="M130 39 l32 -1 M131 44 h19 M130 61 l71 1 M131 72 h31 m26 0 h12 M131 84 l42 -1 m15 1 h12 M131 96 h24 m32 0 h13 M130 108 l70 1 M174 121 h26 M177 125 l23 -1" />
+          </g>
+          <path d="M25 79 v8 M33 72 v20 M41 60 l1 44 M50 70 v24 M59 51 l-1 61 M67 63 v39 M76 75 v15 M85 66 l-1 33 M93 76 v11 M101 80 v4 M79 29 q21 0 29 18 l-12 -4 M108 47 l-1 -12" />
+        </>
+      ) : (
+        <>
+          <path d="M51 92 L40 37 Q100 29 166 18 L169 32 M57 106 L52 41 Q124 37 184 35 L186 49" />
+          <g transform="rotate(5 131 90)">
+            <path d="M65 48 Q140 46 202 49 L201 133 Q134 131 66 134 Z M66 64 L201 65 M76 56 h1 m6 0 h1 m6 0 h1" />
+            <path d="M81 81 l11 9 -11 9 M98 99 h15 M81 115 q40 -2 72 0" />
+            <path fill="white" d="M165 80 l45 25 -19 3 12 20 -10 6 -12 -21 -12 15 Z" />
+          </g>
+          <path d="M205 34 l5 -14 M214 41 l13 -10 M219 49 l15 -2" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+export const projects = [
+  {
+    slug: "prompt-lab",
+    name: "Prompt Lab",
+    repo: "prompt-library",
+    logo: "/prompt-lab.svg",
+    url: "https://prompt-lab.app",
+    summary: "Discover AI prompts from the community and organize the ones you use most in a personal library.",
+    screens: [
+      {
+        title: "Start with a task",
+        description: "When I need a starting point for a research brief or a first draft, I can browse prompts by theme. The community page groups them by the kind of work I want to do, from writing to developer tools.",
+        image: "prompt-community",
+        alt: "Prompt Lab community home with theme filters and a search bar",
+      },
+      {
+        title: "Keep prompts together",
+        description: "After signing in, I can save prompts and group them by project. A single search covers my projects, saved prompts and the community, so I can find a useful instruction again without digging through old chats.",
+        image: "prompt-library",
+        alt: "My Library sign-in screen in the Prompt Lab workspace",
+      },
+    ],
+  },
+  {
+    slug: "batiscrib",
+    name: "BatiScrib",
+    wordmark: "batiscrib-wordmark",
+    voice: true,
+    summary: "Create a quote on site by describing the work out loud. Built for tradespeople who want to capture the details while they’re still on the job.",
+    screens: [
+      {
+        title: "Describe the job",
+        description: "A painter can open a draft on their phone and dictate the work room by room. BatiScrib offers dictation in French, English, Egyptian Arabic and Portuguese. On a noisy site, the painter can type instead.",
+        image: "bati-voice",
+        alt: "BatiScrib quote editor with job details, dictation and manual entry",
+      },
+      {
+        title: "Check the numbers",
+        description: "Before sharing the quote, the painter can adjust quantities and unit prices. In this example, 35 m² of wall preparation and painting at €28 per square metre comes to €980 before VAT. The reviewed quote can be exported as a PDF or Word document.",
+        image: "bati-quote",
+        alt: "Sample living room painting quote with a €980 subtotal and PDF and Word export options",
+      },
+    ],
+  },
+];
+
+export function ProjectsPage() {
+  return (
+    <section className="projects-page page-pad">
+      <h1>Projects<span className="hand-period">.</span></h1>
+      <p>Two apps I’m building.</p>
+      <div className="project-pair">
+        {projects.map(project => (
+          <article key={project.slug}>
+            <Link to={`/projects/${project.slug}`}>
+              <ProjectSketch voice={project.voice} />
+              <h2 className={project.wordmark}>
+                {project.logo && <img src={project.logo} alt="" />}
+                {project.name}
+              </h2>
+              <p>{project.summary}</p>
+              <span className="project-more">View project <Arrow /></span>
+            </Link>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function ProjectPage({ project }) {
+  return (
+    <>
+      <section className="projects-page project-intro page-pad">
+        <Link to="/projects">← All projects</Link>
+        <h1>{project.name}<span className="hand-period">.</span></h1>
+        <p>{project.summary}</p>
+        <div className="project-actions">
+          {project.url ? (
+            <a href={project.url} target="_blank" rel="noreferrer">
+              Visit website <Arrow />
+            </a>
+          ) : <button disabled>Coming soon</button>}
+          {project.repo && (
+            <a href={`https://github.com/heyhve/${project.repo}`} target="_blank" rel="noreferrer">
+              <img src="/github-mark.svg" width="18" height="18" alt="" />
+              GitHub <Arrow />
+            </a>
+          )}
+        </div>
+      </section>
+      {project.screens.map(screen => (
+        <section key={screen.image} className="project-screen page-pad">
+          <div>
+            <h2>{screen.title}</h2>
+            <p>{screen.description}</p>
+          </div>
+          <a href={`/${screen.image}.jpg`} target="_blank" rel="noreferrer" aria-label={`Enlarge screenshot: ${screen.alt}`}>
+            <img src={`/${screen.image}.jpg`} alt={screen.alt} width="1280" height="720" />
+          </a>
+        </section>
+      ))}
+    </>
   );
 }

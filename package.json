@@ -8,6 +8,7 @@
     "node": ">=20.19.0"
   },
   "scripts": {
+    "test": "node --test src/App.test.js",
     "dev": "vite",
     "start": "vite",
     "build": "vite build",
