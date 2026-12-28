@@ -1222,3 +1222,52 @@ main:has(.simple-contact) + .site-footer {
 
 .site-shell .project-screen img, .site-shell .project-pair img { filter:none; }
 .project-actions button { font-family:inherit; }
+
+@media (min-width: 701px) {
+  .project-pair { grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,3vw,44px); }
+  .project-pair h2 { font-size:clamp(24px,3vw,36px); }
+}
+.aube-wordmark, .aube-tagline { color:#202124; font-family:"SF Pro Display",-apple-system,system-ui,sans-serif; }
+.aube-wordmark { display:flex; align-items:center; gap:.23em; text-transform:lowercase; }
+.site-shell .aube-wordmark img { width:1.1em; height:auto; filter:none; }
+.aube-tagline { margin:20px 0 10px; font-size:clamp(26px,3vw,38px); letter-spacing:-.04em; }
+.project-intro .aube-status { font-size:14px; color:#565656; margin:14px 0; }
+.project-actions a:first-child img { filter:invert(1); }
+.aube-preview { margin:0; min-width:0; display:flex; justify-content:center; }
+.project-screen p + small { display:block; margin-top:14px; font-size:14px; color:#565656; }
+.aube-panel {
+  width:min(340px,100%);
+  --faint:rgb(32 33 36 / .14);
+  background:#fff; text-align:left; padding:18px; border-radius:19px;
+  font:13px/1.35 "SF Pro Text",-apple-system,system-ui,sans-serif;
+  font-variant-numeric:tabular-nums; box-shadow:0 4px 14px #0000000d,inset 0 0 0 1px var(--faint);
+}
+.aube-panel.compact { width:min(310px,100%); background:#202124; color:#f4f2eb; --faint:rgb(244 242 235 / .16); padding:14px; font-size:12px; }
+.aube-now,.aube-month,.aube-bottom,.aube-clocks>div,.aube-agenda>div { display:flex; align-items:center; justify-content:space-between; }
+.aube-now strong { font-size:26px; letter-spacing:-.04em; font-weight:500; }
+.compact .aube-now { opacity:.78; gap:8px; }
+.compact .aube-now strong { font-size:inherit; margin-right:auto; }
+.aube-month { margin:15px 0 8px; }
+.compact .aube-month { margin:10px 0 4px; }
+.aube-days { display:grid; grid-template-columns:repeat(7,1fr); text-align:center; }
+.aube-days span { position:relative; line-height:29px; }
+.compact .aube-days span { line-height:21px; }
+.aube-days span:nth-child(-n+7),.aube-agenda small,.aube-clocks span:last-child { opacity:.65; font-size:11px; }
+.aube-days .outside { opacity:.4; }
+.aube-days .today { background:#202124; color:#fff; border-radius:50%; width:29px; justify-self:center; }
+.compact .today { width:21px; background:#f5e9da; color:#202124; }
+.aube-days [data-event]::after { content:""; position:absolute; bottom:1px; left:calc(50% - 1.5px); background:currentColor; width:3px; height:3px; border-radius:50%; }
+.aube-agenda,.aube-clocks,.aube-bottom { border-top:1px solid var(--faint); margin-top:12px; padding-top:12px; }
+.aube-agenda>span { float:right; font-size:11px; }
+.aube-agenda>div { border-left:3px solid #7998bf; margin-top:9px; padding-left:8px; }
+.aube-agenda>div:first-of-type { border-color:#c5845e; }
+.aube-agenda small { display:block; }
+.aube-agenda time,.aube-clocks b { order:1; }
+.aube-clocks>div { gap:8px; padding-block:4px; }
+.aube-clocks b { margin-left:auto; }
+.aube-bottom { font-size:12px; }
+.compact .aube-agenda>div { justify-content:flex-start; margin-top:6px; }
+.compact time { order:0; min-width:85px; font-size:11px; }
+.compact .aube-clocks { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; }
+.compact .aube-clocks>div { flex-direction:column; gap:1px; background:#ffffff10; border-radius:8px; padding:5px; font-size:11px; }
+.compact .aube-clocks b { order:0; margin:0; font-size:13px; }

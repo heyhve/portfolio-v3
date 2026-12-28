@@ -5,7 +5,8 @@ import { existsSync, readFileSync } from "node:fs";
 const pages = {
   "/": ["I build products", "Check my profile", "Experience"],
   "/about": ["A little about me", "Product Management", "Tools I use", "Experience", "Say hello"],
-  "/projects": ["Prompt Lab", "BatiScrib", "/prompt-lab.svg", "/projects/batiscrib", "/projects/prompt-lab"],
+  "/projects": ["Three apps, one pair of hands.", "/projects/aube", "/aube.svg", "Prompt Lab", "BatiScrib", "/prompt-lab.svg", "/projects/batiscrib", "/projects/prompt-lab"],
+  "/projects/aube": ["Time, at a glance.", "Early development", "Design preview · Light mode", "Design preview · Dark mode", "Standard", "Compact", "https://github.com/heyhve/aube"],
   "/projects/prompt-lab": ["All projects", "https://prompt-lab.app", "https://github.com/heyhve/prompt-library", "/github-mark.svg"],
   "/projects/batiscrib": ["All projects", "Coming soon", "Describe the job", "Check the numbers"],
   "/contact": ["Let’s talk", "Email", "LinkedIn"],
@@ -16,6 +17,7 @@ for (const [path, content] of Object.entries(pages)) {
     const fileName = path === "/" ? "/index" : path;
     const html = readFileSync("dist" + fileName + ".html", "utf8");
     if (path === "/projects") {
+      assert.match(html, /href="\/projects\/prompt-lab".*href="\/projects\/batiscrib".*href="\/projects\/aube"/s);
       assert.equal(readFileSync("dist/projects/index.html", "utf8"), html);
     }
     const main = html.split("<main")[1].split("</main>")[0];
@@ -29,7 +31,9 @@ for (const [path, content] of Object.entries(pages)) {
       const target = localPath.endsWith("/") ? localPath + "index.html" : localPath;
       assert.ok(existsSync("dist" + target) || existsSync("dist" + target + ".html"), file);
     }
-    if (path.startsWith("/projects/")) {
+    if (path === "/projects/aube") {
+      assert.doesNotMatch(main, /Coming soon|Download|Visit website/i);
+    } else if (path.startsWith("/projects/")) {
       const shots = [...main.matchAll(/href="([^"]+\.jpg)"/g)];
       assert.equal(shots.length, 2);
       for (const [, file] of shots) assert.ok(main.includes('src="' + file + '"'));

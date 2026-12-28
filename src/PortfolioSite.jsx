@@ -1,3 +1,4 @@
+import { AubeSketch, AubePreview } from "./Aube.jsx";
 import React from "react";
 
 const experiences = [
@@ -471,18 +472,29 @@ export const projects = [
       },
     ],
   },
+  {
+    name: "Aube",
+    slug: "aube",
+    wordmark: "aube-wordmark",
+    logo: "/aube.svg",
+    repo: "aube",
+    tagline: "Time, at a glance.",
+    summary: "A lightweight, native macOS app for checking the date and browsing the month from your menu bar.",
+    Sketch: AubeSketch,
+    Preview: AubePreview,
+  },
 ];
 
 export function ProjectsPage() {
   return (
     <section className="projects-page page-pad">
       <h1>Projects<span className="hand-period">.</span></h1>
-      <p>Two apps I’m building.</p>
+      <p>Three apps, one pair of hands.</p>
       <div className="project-pair">
         {projects.map(project => (
           <article key={project.slug}>
             <a href={`/projects/${project.slug}`}>
-              <ProjectSketch voice={project.voice} />
+              {project.Sketch ? <project.Sketch /> : <ProjectSketch voice={project.voice} />}
               <h2 className={project.wordmark}>
                 {project.logo && <img src={project.logo} alt="" />}
                 {project.name}
@@ -502,14 +514,20 @@ export function ProjectPage({ project }) {
     <>
       <section className="projects-page project-intro page-pad">
         <a href="/projects/">← All projects</a>
-        <h1>{project.name}<span className="hand-period">.</span></h1>
+        {project.tagline ? (
+          <>
+            <h1 className={project.wordmark}><img src={project.logo} alt="" />{project.name}</h1>
+            <h2 className="aube-tagline">{project.tagline}</h2>
+          </>
+        ) : <h1>{project.name}<span className="hand-period">.</span></h1>}
         <p>{project.summary}</p>
+        {project.Preview && <p className="aube-status">Early development · No public release yet</p>}
         <div className="project-actions">
           {project.url ? (
             <a href={project.url} target="_blank" rel="noreferrer">
               Visit website <Arrow />
             </a>
-          ) : <button disabled>Coming soon</button>}
+          ) : project.repo ? null : <button disabled>Coming soon</button>}
           {project.repo && (
             <a href={`https://github.com/heyhve/${project.repo}`} target="_blank" rel="noreferrer">
               <img src="/github-mark.svg" width="18" height="18" alt="" />
@@ -518,7 +536,8 @@ export function ProjectPage({ project }) {
           )}
         </div>
       </section>
-      {project.screens.map(screen => (
+      {project.Preview && <project.Preview />}
+      {project.screens?.map(screen => (
         <section key={screen.image} className="project-screen page-pad">
           <div>
             <h2>{screen.title}</h2>
