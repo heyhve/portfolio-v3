@@ -22,6 +22,8 @@ if (import.meta.env.PROD) {
     posthog.init("phc_hPyN9TDpc1LtN1z0xJNywMsA1kw2c8IgPl7vhFr08vh", {
       api_host: "https://us.i.posthog.com",
       disable_surveys: true,
+      // Keep replay enabled and let PostHog inline large stylesheets during idle time.
+      session_recording: { inlineStylesheetBudgetRules: 100 },
       person_profiles: "identified_only",
     });
   };
