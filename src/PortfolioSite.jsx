@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { AubeSketch, AubePreview } from "./Aube.jsx";
 import React from "react";
 
@@ -476,7 +477,7 @@ export const projects = [
     name: "Aube",
     slug: "aube",
     wordmark: "aube-wordmark",
-    logo: "/aube.svg",
+    logo: "data:image/svg+xml;base64," + readFileSync("public/aube.svg", "base64"),
     repo: "aube",
     tagline: "Time, at a glance.",
     summary: "A lightweight, native macOS app for checking the date and browsing the month from your menu bar.",

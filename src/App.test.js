@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 const pages = {
   "/": ["I build products", "Check my profile", "Experience"],
   "/about": ["A little about me", "Product Management", "Tools I use", "Experience", "Say hello"],
-  "/projects": ["Three apps, one pair of hands.", "/projects/aube", "/aube.svg", "Prompt Lab", "BatiScrib", "/prompt-lab.svg", "/projects/batiscrib", "/projects/prompt-lab"],
+  "/projects": ["Three apps, one pair of hands.", "/projects/aube", "Prompt Lab", "BatiScrib", "/prompt-lab.svg", "/projects/batiscrib", "/projects/prompt-lab"],
   "/projects/aube": ["Time, at a glance.", "Early development", "Design preview · Light mode", "Design preview · Dark mode", "Standard", "Compact", "https://github.com/heyhve/aube"],
   "/projects/prompt-lab": ["All projects", "https://prompt-lab.app", "https://github.com/heyhve/prompt-library", "/github-mark.svg"],
   "/projects/batiscrib": ["All projects", "Coming soon", "Describe the job", "Check the numbers"],
@@ -21,6 +21,11 @@ for (const [path, content] of Object.entries(pages)) {
       assert.equal(readFileSync("dist/projects/index.html", "utf8"), html);
     }
     const main = html.split("<main")[1].split("</main>")[0];
+    if (path === "/projects" || path === "/projects/aube") {
+      const logo = readFileSync("public/aube.svg", "base64");
+      assert.ok(main.includes("data:image/svg+xml;base64," + logo));
+      assert.doesNotMatch(html, /href="\/aube.svg"|src="\/aube.svg"/);
+    }
     assert.equal(main.match(/<h1\b/g)?.length, 1);
     for (const label of content) assert.ok(main.includes(label), label);
     for (const link of ["/", "/about", "/projects/", "/contact", "mailto:heyhayssem@gmail.com", "https://github.com/heyhve", "https://www.linkedin.com/in/hayssem-elsayed/"]) {
@@ -44,3 +49,12 @@ for (const [path, content] of Object.entries(pages)) {
     }
   });
 }
+
+test("Serve the BatiScrib font locally without a Google Fonts request", () => {
+  const html = readFileSync("dist/projects/index.html", "utf8");
+  const [, stylesheet] = html.match(/href="(\/assets\/[^"]+\.css)"/);
+  const css = readFileSync("dist" + stylesheet, "utf8");
+  assert.doesNotMatch(html + css, /fonts\.(googleapis|gstatic)\.com/);
+  assert.ok(css.includes("/fonts/jost-batiscrib-800.woff2"));
+  assert.equal(readFileSync("dist/fonts/jost-batiscrib-800.woff2").toString("ascii", 0, 4), "wOF2");
+});

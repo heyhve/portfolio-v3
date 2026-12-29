@@ -21,6 +21,7 @@ if (import.meta.env.PROD) {
     const { default: posthog } = await import("posthog-js");
     posthog.init("phc_hPyN9TDpc1LtN1z0xJNywMsA1kw2c8IgPl7vhFr08vh", {
       api_host: "https://us.i.posthog.com",
+      disable_surveys: true,
       person_profiles: "identified_only",
     });
   };
