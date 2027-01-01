@@ -113,7 +113,7 @@ p {
 .site-nav a {
   position: relative;
 }
-.site-nav a:not(.nav-contact)::after {
+.site-nav a::after {
   position: absolute;
   content: "";
   width: 4px;
@@ -308,9 +308,6 @@ h2 {
   .site-nav .nav-contact {
     justify-content: center;
     border: 0;
-  }
-  .site-nav a::after {
-    display: none;
   }
   h1 {
     letter-spacing: -0.035em;
@@ -1235,7 +1232,7 @@ main:has(.simple-contact) + .site-footer {
   .project-pair h2 { font-size:clamp(24px,3vw,36px); }
 }
 .aube-wordmark, .aube-tagline { color:#202124; font-family:"SF Pro Display",-apple-system,system-ui,sans-serif; }
-.aube-wordmark { display:flex; align-items:center; gap:.23em; text-transform:lowercase; }
+.projects-page .aube-wordmark { font-weight:700; letter-spacing:-.055em; line-height:1.03; display:flex; align-items:center; gap:.23em; text-transform:lowercase; }
 .site-shell .aube-wordmark img { width:1.1em; height:auto; filter:none; }
 .aube-tagline { margin:20px 0 10px; font-size:clamp(26px,3vw,38px); letter-spacing:-.04em; }
 .project-intro .aube-status { font-size:14px; color:#565656; margin:14px 0; }
