@@ -1220,7 +1220,7 @@ main:has(.simple-contact) + .site-footer {
   .project-screen { grid-template-columns:1fr; padding-block:28px; }
 }
 .project-pair h2 img { width:1.2em; height:1.2em; }
-.project-pair .batiscrib-wordmark { color:#20c775; font-family:"Jost","Century Gothic",sans-serif; font-weight:800; letter-spacing:-.075em; }
+.project-pair .batiscrib-wordmark { color:#1ba763; font-family:"Jost","Century Gothic",sans-serif; font-weight:800; letter-spacing:-.075em; }
 .project-actions img { width:18px; }
 .project-actions a:hover img { filter:invert(1); }
 
@@ -1257,7 +1257,7 @@ main:has(.simple-contact) + .site-footer {
 .aube-days span { position:relative; line-height:29px; }
 .compact .aube-days span { line-height:21px; }
 .aube-days span:nth-child(-n+7),.aube-agenda small,.aube-clocks span:last-child { opacity:.65; font-size:11px; }
-.aube-days .outside { opacity:.4; }
+.aube-days .outside { opacity:.58; }
 .aube-days .today { background:#202124; color:#fff; border-radius:50%; width:29px; justify-self:center; }
 .compact .today { width:21px; background:#f5e9da; color:#202124; }
 .aube-days [data-event]::after { content:""; position:absolute; bottom:1px; left:calc(50% - 1.5px); background:currentColor; width:3px; height:3px; border-radius:50%; }
