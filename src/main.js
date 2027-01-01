@@ -19,6 +19,8 @@ if (
 if (import.meta.env.PROD) {
   const startAnalytics = async () => {
     const { default: posthog } = await import("posthog-js");
+    // Separate SDK evaluation and initialization so pending input can run.
+    if (window.scheduler?.yield) await window.scheduler.yield();
     posthog.init("phc_hPyN9TDpc1LtN1z0xJNywMsA1kw2c8IgPl7vhFr08vh", {
       api_host: "https://us.i.posthog.com",
       disable_surveys: true,
