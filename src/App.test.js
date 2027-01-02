@@ -9,6 +9,7 @@ const pages = {
   "/projects/aube": ["Time, at a glance.", "Early development", "Design preview · Light mode", "Design preview · Dark mode", "Standard", "Compact", "https://github.com/heyhve/aube"],
   "/projects/prompt-lab": ["All projects", "https://prompt-lab.app", "https://github.com/heyhve/prompt-library", "/github-mark.svg"],
   "/projects/batiscrib": ["All projects", "Coming soon", "Describe the job", "Check the numbers"],
+  "/articles": ["How to Prepare for a First Conversation with a User", "Finding the balance between preparation, curiosity, and genuine discovery.", "Jan 2027", "Medium", "/articles/user-conversation.webp"],
   "/contact": ["Let’s talk", "Email", "LinkedIn"],
 };
 
@@ -20,6 +21,12 @@ for (const [path, content] of Object.entries(pages)) {
       assert.match(html, /href="\/projects\/prompt-lab".*href="\/projects\/batiscrib".*href="\/projects\/aube"/s);
       assert.equal(readFileSync("dist/projects/index.html", "utf8"), html);
     }
+    if (path === "/articles") {
+      assert.equal(readFileSync("dist/articles/index.html", "utf8"), html);
+      assert.match(html, /href="\/articles\/" aria-current="page"/);
+      assert.ok(html.includes('href="https://medium.com/@heyhayssem/how-to-prepare-for-a-first-conversation-with-a-user-c998dd31469c" target="_blank" rel="noopener noreferrer"'));
+      assert.match(html, /<ul class="article-list">/);
+    }
     const main = html.split("<main")[1].split("</main>")[0];
     if (path === "/projects" || path === "/projects/aube") {
       const logo = readFileSync("public/aube.svg", "base64");
@@ -28,7 +35,7 @@ for (const [path, content] of Object.entries(pages)) {
     }
     assert.equal(main.match(/<h1\b/g)?.length, 1);
     for (const label of content) assert.ok(main.includes(label), label);
-    for (const link of ["/", "/about", "/projects/", "/contact", "mailto:heyhayssem@gmail.com", "https://github.com/heyhve", "https://www.linkedin.com/in/hayssem-elsayed/"]) {
+    for (const link of ["/", "/about", "/projects/", "/articles/", "/contact", "mailto:heyhayssem@gmail.com", "https://github.com/heyhve", "https://www.linkedin.com/in/hayssem-elsayed/"]) {
       assert.ok(html.includes('href="' + link + '"'), link);
     }
     for (const [, file] of html.matchAll(/(?:src|href)="(\/[^"]*)"/g)) {

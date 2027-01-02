@@ -67,6 +67,9 @@ function Header({ page }) {
           <a href="/projects/" aria-current={page.startsWith("projects") ? "page" : undefined}>
             Projects
           </a>
+          <a href="/articles/" aria-current={page === "articles" ? "page" : undefined}>
+            Articles
+          </a>
           <a
             className="nav-contact"
             href="/contact"
@@ -506,6 +509,55 @@ export function ProjectsPage() {
           </article>
         ))}
       </div>
+    </section>
+  );
+}
+
+const articles = [
+  {
+    title: "How to Prepare for a First Conversation with a User",
+    description: "Finding the balance between preparation, curiosity, and genuine discovery.",
+    published: "2027-01",
+    dateLabel: "Jan 2027",
+    cover: "/articles/user-conversation.webp",
+    url: "https://medium.com/@heyhayssem/how-to-prepare-for-a-first-conversation-with-a-user-c998dd31469c",
+  },
+];
+
+function MediumIcon() {
+  return (
+    <svg className="article-medium-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <circle cx="6.3" cy="12" r="6.1" />
+      <ellipse cx="16.2" cy="12" rx="3.1" ry="5.9" />
+      <ellipse cx="22" cy="12" rx="1.7" ry="5.4" />
+    </svg>
+  );
+}
+
+export function ArticlesPage() {
+  return (
+    <section className="articles-page page-pad">
+      <h1>Articles<span className="hand-period">.</span></h1>
+      <p className="articles-intro">Thoughts on product, discovery, and the things I learn along the way.</p>
+      <ul className="article-list">
+        {articles.map(article => (
+          <li key={article.url}>
+            <a className="article-row" href={article.url} target="_blank" rel="noopener noreferrer">
+              <img className="article-cover" src={article.cover} width="480" height="270" alt="" />
+              <div className="article-content">
+                <h2>{article.title}</h2>
+                <p>{article.description}</p>
+                <div className="article-meta">
+                  <time dateTime={article.published}>{article.dateLabel}</time>
+                  <span className="article-platform"><MediumIcon /> Medium</span>
+                </div>
+              </div>
+              <Arrow />
+              <span className="article-sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

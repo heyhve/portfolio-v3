@@ -1275,3 +1275,38 @@ main:has(.simple-contact) + .site-footer {
 .compact .aube-clocks { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; }
 .compact .aube-clocks>div { flex-direction:column; gap:1px; background:#ffffff10; border-radius:8px; padding:5px; font-size:11px; }
 .compact .aube-clocks b { order:0; margin:0; font-size:13px; }
+
+/* Articles */
+.articles-page { padding-block:clamp(100px,12vw,158px) 72px; }
+.articles-page h1 { margin:0 0 12px; font-size:clamp(42px,6vw,68px); font-weight:700; line-height:1.03; letter-spacing:-.055em; }
+.articles-intro { max-width:58ch; margin:0; }
+.article-list { list-style:none; margin:36px 0 0; padding:0; border-top:1px solid var(--line); }
+.article-list li { border-bottom:1px solid var(--line); }
+.article-row { display:grid; grid-template-columns:clamp(112px,17vw,184px) minmax(0,1fr) 16px; align-items:center; gap:clamp(14px,3vw,32px); padding:24px 0; }
+.site-shell .article-cover { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; filter:none; }
+.article-content h2 { margin:0 0 8px; font-size:clamp(20px,2.4vw,27px); letter-spacing:-.035em; font-weight:600; line-height:1.2; }
+.article-content p { margin:0 0 12px; font-size:15px; line-height:1.5; }
+.article-meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; font-size:13px; color:#565656; }
+.article-platform { display:inline-flex; align-items:center; gap:6px; }
+.article-medium-icon { width:17px; height:17px; flex:none; }
+.article-row:hover h2 { text-decoration:underline; text-underline-offset:4px; }
+.article-row:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+.article-sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media(max-width:700px) {
+  .articles-page { padding-bottom:40px; }
+  .article-list { margin-top:26px; }
+  .article-row { grid-template-columns:84px minmax(0,1fr) 16px; align-items:start; gap:12px; padding:20px 0; }
+  .article-cover { margin-top:4px; }
+  .article-row > .arrow-icon { margin-top:4px; }
+  .article-content h2 { font-size:19px; }
+  .article-content p { font-size:14px; }
+  .article-meta { gap:6px 12px; }
+  .site-header .site-nav { gap:clamp(9px,2.8vw,18px); }
+}
+@media(max-width:380px) {
+  .site-header .site-nav { gap:9px; }
+  .site-header .brand { width:48px; }
+  .site-header .site-nav a { font-size:13px; }
+  .articles-page { padding-inline:8px; }
+  .article-row { grid-template-columns:70px minmax(0,1fr) 16px; gap:10px; }
+}
