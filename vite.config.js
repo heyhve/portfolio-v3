@@ -2,6 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { defineConfig } from "vite";
 import {
+  ArticlesPage,
   ContactPage,
   HomePage,
   ProfilePage,
@@ -11,7 +12,7 @@ import {
   SiteFrame,
 } from "./src/PortfolioSite.jsx";
 
-const pages = { index: HomePage, about: ProfilePage, contact: ContactPage, projects: ProjectsPage };
+const pages = { index: HomePage, about: ProfilePage, contact: ContactPage, projects: ProjectsPage, articles: ArticlesPage };
 for (const project of projects) {
   pages["projects/" + project.slug] = () => React.createElement(ProjectPage, { project });
 }
@@ -42,8 +43,8 @@ export default defineConfig({
           const template = index.source;
           for (const page of Object.keys(pages)) {
             const source = render(template, page);
-            if (page === "projects") {
-              this.emitFile({ type: "asset", fileName: "projects/index.html", source });
+            if (page === "projects" || page === "articles") {
+              this.emitFile({ type: "asset", fileName: page + "/index.html", source });
             }
             if (page === "index") index.source = source;
             else
