@@ -520,6 +520,7 @@ const articles = [
     published: "2027-01",
     dateLabel: "Jan 2027",
     cover: "/articles/user-conversation.webp",
+    coverSrcSet: "/articles/user-conversation-160.webp 160w, /articles/user-conversation-256.webp 256w, /articles/user-conversation-368.webp 368w, /articles/user-conversation.webp 480w",
     url: "https://medium.com/@heyhayssem/how-to-prepare-for-a-first-conversation-with-a-user-c998dd31469c",
   },
 ];
@@ -543,7 +544,15 @@ export function ArticlesPage() {
         {articles.map(article => (
           <li key={article.url}>
             <a className="article-row" href={article.url} target="_blank" rel="noopener noreferrer">
-              <img className="article-cover" src={article.cover} width="480" height="270" alt="" />
+              <img
+                className="article-cover"
+                src={article.cover}
+                srcSet={article.coverSrcSet}
+                sizes="(max-width: 380px) 70px, (max-width: 700px) 84px, (max-width: 1082px) 17vw, 184px"
+                width="480"
+                height="270"
+                alt=""
+              />
               <div className="article-content">
                 <h2>{article.title}</h2>
                 <p>{article.description}</p>

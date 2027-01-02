@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 
 const pages = {
   "/": ["I build products", "Check my profile", "Experience"],
@@ -26,6 +26,14 @@ for (const [path, content] of Object.entries(pages)) {
       assert.match(html, /href="\/articles\/" aria-current="page"/);
       assert.ok(html.includes('href="https://medium.com/@heyhayssem/how-to-prepare-for-a-first-conversation-with-a-user-c998dd31469c" target="_blank" rel="noopener noreferrer"'));
       assert.match(html, /<ul class="article-list">/);
+      const [, srcSet] = html.match(/<img class="article-cover"[^>]+srcSet="([^"]+)"/i);
+      for (const candidate of srcSet.split(", ")) {
+        const [src, width] = candidate.split(" ");
+        assert.ok(existsSync("dist" + src), src);
+        assert.ok(statSync("dist" + src).size < 16000, src);
+        assert.match(width, /^\d+w$/);
+      }
+      assert.ok(html.includes('sizes="(max-width: 380px) 70px, (max-width: 700px) 84px, (max-width: 1082px) 17vw, 184px"'));
     }
     const main = html.split("<main")[1].split("</main>")[0];
     if (path === "/projects" || path === "/projects/aube") {
